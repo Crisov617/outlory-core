@@ -1,20 +1,20 @@
-# Quickstart — first public beta
+# Quickstart — public maintenance beta
 
 [中文快速开始](#中文快速开始) · [Back to homepage](../README.md)
 
 ## 1. Download and run (portable, recommended)
 
-- Use macOS or Linux with Python 3.11 or 3.13. Check `python3 --version` in a terminal. If Python is missing, use your OS package manager or the [official Python website](https://www.python.org/downloads/). Windows is not verified.
-- Download the [portable beta ZIP](https://github.com/Crisov617/outlory-core/releases/download/v0.1.0-beta.1/Outlory-v0.1.0-beta.1.zip) from the release, not the GitHub auto-generated source ZIP.
+- Use macOS or Linux with Python 3.11 or 3.13. Check `python3 --version` in a terminal. If Python is missing, use your OS package manager or the [official Python website](https://www.python.org/downloads/). Windows/Python 3.11 has targeted demo, Unicode path, redirected JSON and static file check coverage; full Windows support is not established. In PowerShell use `py -3.11 --version` and replace `python3` below with `py -3.11` (or `python` if that invokes Python 3.11).
+- Download the [portable beta ZIP](https://github.com/Crisov617/outlory-core/releases/download/v0.1.0-beta.2/Outlory-v0.1.0-beta.2.zip) from the release, not the GitHub auto-generated source ZIP.
 - Extract the archive in a folder you own. Open a terminal in the folder that actually contains `outlory.pyz` (on macOS, type `cd ` in Terminal, drag the extracted folder from Finder, then press Return).
-- Optionally compare the archive hash with the trusted value on the [release page](https://github.com/Crisov617/outlory-core/releases/tag/v0.1.0-beta.1). From the extracted folder, run `shasum -a 256 -c SHA256SUMS.txt` to detect accidental bundle changes. Hashes are not signatures; only execute a bundle you trust.
+- Optionally compare the archive hash with the trusted value on the [release page](https://github.com/Crisov617/outlory-core/releases/tag/v0.1.0-beta.2). From the extracted folder, run `shasum -a 256 -c SHA256SUMS.txt` to detect accidental bundle changes. On Windows, use `Get-FileHash -Algorithm SHA256` with the downloaded ZIP path to check its release digest. Hashes are not signatures; only execute a bundle you trust.
 
 ```sh
 python3 outlory.pyz --version
 python3 outlory.pyz demo
 ```
 
-Expect version `0.1.0-beta.1` and JSON containing these fields (an excerpt, not the entire output):
+Expect version `0.1.0-beta.2` and JSON containing these fields (an excerpt, not the entire output):
 
 ```json
 {
@@ -58,14 +58,14 @@ If the file checks pass, follow the [integration guide](ONBOARDING.md) for a bef
 | `FAILED` or `UNKNOWN` during a real check | Read reason codes and adjust rules only if they do not match your real acceptance criteria. Never interpret UNKNOWN as success. |
 | Browser displays old data | The demo dashboard is a saved HTML snapshot. Run a fresh demo in a new directory to see a fresh snapshot. |
 
-Prefer the portable beta for trying the product. Developers can use the [reviewed source ZIP](https://github.com/Crisov617/outlory-core/releases/download/v0.1.0-beta.1/Outlory-v0.1.0-beta.1-source.zip) and run `python3 -m outlory demo` from its extracted directory. Keep local dashboards and receipts private. No cloud account, off-host alerts or service-level guarantees are included.
+Prefer the portable beta for trying the product. Developers can use the [reviewed source ZIP](https://github.com/Crisov617/outlory-core/releases/download/v0.1.0-beta.2/Outlory-v0.1.0-beta.2-source.zip) and run `python3 -m outlory demo` from its extracted directory. Keep local dashboards and receipts private. No cloud account, off-host alerts or service-level guarantees are included.
 
 [Optional public beta feedback](https://github.com/Crisov617/outlory-core/issues/new?template=beta-feedback.yml) (GitHub username visible) · [Private notes](FEEDBACK_TEMPLATE.md) · [Security](../SECURITY.md) · [Source integrity](SOURCE_INTEGRITY.md)
 
 ## 中文快速开始
 
-1. [下载便携 ZIP](https://github.com/Crisov617/outlory-core/releases/download/v0.1.0-beta.1/Outlory-v0.1.0-beta.1.zip)，解压到自己的文件夹。建议使用 macOS/Linux 和 Python 3.11/3.13。Windows 尚未验证。终端运行 `python3 --version` 查看版本；没有 Python 时，请从可信来源安装。
-2. 在包含 `outlory.pyz` 的目录打开终端。Mac 用户可以在终端输入 `cd `，把解压后的文件夹从 Finder 拖到终端，再按回车。可先执行 `shasum -a 256 -c SHA256SUMS.txt` 对照包内校验和，并与[发布页](https://github.com/Crisov617/outlory-core/releases/tag/v0.1.0-beta.1)中的可信安装包哈希核对。校验并不等于发布者签名。
+1. [下载便携 ZIP](https://github.com/Crisov617/outlory-core/releases/download/v0.1.0-beta.2/Outlory-v0.1.0-beta.2.zip)，解压到自己的文件夹。建议使用 macOS/Linux 和 Python 3.11/3.13。Windows/Python 3.11 已有便携演示、中文路径、重定向 JSON 输出和静态检查的专项测试，尚未全面验证。PowerShell 中执行 `py -3.11 --version`，并将后续命令中的 `python3` 换成 `py -3.11`。终端运行 `python3 --version` 查看版本；没有 Python 时，请从可信来源安装。
+2. 在包含 `outlory.pyz` 的目录打开终端。Mac 用户可以在终端输入 `cd `，把解压后的文件夹从 Finder 拖到终端，再按回车。可先执行 `shasum -a 256 -c SHA256SUMS.txt` 对照包内校验和，并与[发布页](https://github.com/Crisov617/outlory-core/releases/tag/v0.1.0-beta.2)中的可信安装包哈希核对。Windows 用户可用 PowerShell 的 `Get-FileHash -Algorithm SHA256` 加上下载的 ZIP 路径，核对发布页的哈希。校验并不等于发布者签名。
 3. 执行下方命令。第一条显示版本，第二条运行真实的本地模拟任务：
 
 ```sh

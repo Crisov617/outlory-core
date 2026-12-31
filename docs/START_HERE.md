@@ -12,9 +12,11 @@ automated tasks. This experimental beta is licensed under Apache-2.0. See LICENS
        python3 outlory.pyz --version
        python3 outlory.pyz demo --directory outlory-demo
 
-   On Windows, the equivalent Python invocation may be python or py -3;
-   Windows runtime has not been verified. No pip, Git, account or network
-   is required for the portable demo.
+   On Windows with Python 3.11, use py -3.11 instead of python3
+   (or python if it invokes Python 3.11). Targeted demo, Unicode path,
+   redirected JSON and static file checks have Windows coverage. Full
+   Windows process supervision, scheduling and permissions are not verified.
+   No pip, Git, account or network is required for the portable demo.
 3. Open outlory-demo/dashboard.html in your browser. This is a saved
    snapshot based on a synthetic report fixture, not a live external Agent.
    It includes a valid local artifact, a stale artifact, and a missed task.

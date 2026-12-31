@@ -38,3 +38,33 @@ jobs:
       - run: python scripts/build_release.py --output dist/beta-preview.zip
       - run: python scripts/release_smoke.py dist/beta-preview.zip
       - run: python -O scripts/http_smoke.py
+
+  windows-portable:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - name: Verify exact committed source archive
+        run: |
+          git -c core.autocrlf=false -c core.eol=lf archive --format=zip --output="$env:RUNNER_TEMP/source.zip" HEAD
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python scripts/verify_source.py "$env:RUNNER_TEMP/source.zip"
+      - name: Extract reviewed candidate with unchanged line endings
+        run: python -m zipfile -e "$env:RUNNER_TEMP/source.zip" "$env:RUNNER_TEMP/outlory-source"
+      - name: Run targeted Unicode and redirected CLI regressions
+        run: |
+          Set-Location "$env:RUNNER_TEMP/outlory-source"
+          python -m unittest discover -s tests -p test_cli_encoding.py -v
+      - name: Build and test the portable bundle
+        run: |
+          Set-Location "$env:RUNNER_TEMP/outlory-source"
+          python scripts/build_release.py --output dist/beta-preview.zip
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python scripts/release_smoke.py dist/beta-preview.zip
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          (Get-FileHash -Algorithm SHA256 dist/beta-preview.zip).Hash.ToLowerInvariant()

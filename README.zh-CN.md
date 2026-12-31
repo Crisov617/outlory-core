@@ -1,7 +1,7 @@
 <p align="center"><img src="docs/assets/outlory-mark.svg" alt="Outlory" width="72"></p>
 
 <h1 align="center">Outlory — 确认 AI 任务真的完成</h1>
-<p align="center"><a href="https://github.com/Crisov617/outlory-core/releases/download/v0.1.0-beta.1/Outlory-v0.1.0-beta.1.zip"><strong>下载便携测试版</strong></a> · <a href="docs/QUICKSTART.md#中文快速开始">详细操作</a> · <a href="README.md">English</a></p>
+<p align="center"><a href="https://github.com/Crisov617/outlory-core/releases/download/v0.1.0-beta.2/Outlory-v0.1.0-beta.2.zip"><strong>下载便携测试版</strong></a> · <a href="docs/QUICKSTART.md#中文快速开始">详细操作</a> · <a href="README.md">English</a></p>
 
 AI Agent 说日报生成成功，但文件还是昨天的。一个计划任务根本没启动，却没有任何提醒。Outlory 检查本地输出文件和独立的任务截止时间，不只看程序有没有报错。它适合经常运行 AI 助手、脚本和定时自动化的开发者。
 
@@ -9,8 +9,8 @@ AI Agent 说日报生成成功，但文件还是昨天的。一个计划任务�
 
 ## 体验真实演示
 
-1. [下载便携 ZIP](https://github.com/Crisov617/outlory-core/releases/download/v0.1.0-beta.1/Outlory-v0.1.0-beta.1.zip)并解压。
-2. 在包含 `outlory.pyz` 的目录打开终端。建议 macOS/Linux 使用 Python 3.11 或 3.13。
+1. [下载便携 ZIP](https://github.com/Crisov617/outlory-core/releases/download/v0.1.0-beta.2/Outlory-v0.1.0-beta.2.zip)并解压。
+2. 在包含 `outlory.pyz` 的目录打开终端。建议 macOS/Linux 使用 Python 3.11 或 3.13。Windows 用户可在 PowerShell 中使用 Python 3.11，将下文命令里的 `python3` 替换为 `py -3.11`。
 3. 执行：
 
 ```sh
@@ -55,13 +55,13 @@ Outlory 不是调度器、云端监控或事实核查工具。通过静态检查
 
 ## 需要源码？
 
-下载[已审核的 Beta 源码 ZIP](https://github.com/Crisov617/outlory-core/releases/download/v0.1.0-beta.1/Outlory-v0.1.0-beta.1-source.zip)并解压，从源码目录运行：
+下载[已审核的 Beta 源码 ZIP](https://github.com/Crisov617/outlory-core/releases/download/v0.1.0-beta.2/Outlory-v0.1.0-beta.2-source.zip)并解压，从源码目录运行：
 
 ```sh
 python3 -m outlory demo
 ```
 
-可从[发布页](https://github.com/Crisov617/outlory-core/releases/tag/v0.1.0-beta.1)核对 SHA-256；校验和只能检测字节变化，不能证明发布者身份。Windows 尚未验证。
+可从[发布页](https://github.com/Crisov617/outlory-core/releases/tag/v0.1.0-beta.2)核对 SHA-256；校验和只能检测字节变化，不能证明发布者身份。Windows/Python 3.11 已有便携演示、中文路径、重定向 JSON 输出及静态文件检查的专项测试。尚未全面验证 Windows 的进程管理、文件权限和定时监控。
 
 ## 欢迎反馈
 

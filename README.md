@@ -3,18 +3,18 @@
 <h1 align="center">Outlory</h1>
 <p align="center"><strong>Know what actually got done.</strong></p>
 <p align="center">Local outcome verification for AI agents, scripts and scheduled automations.</p>
-<p align="center"><a href="https://github.com/Crisov617/outlory-core/releases/download/v0.1.0-beta.1/Outlory-v0.1.0-beta.1.zip"><strong>Download portable beta</strong></a> · <a href="docs/QUICKSTART.md">Quickstart</a> · <a href="README.zh-CN.md">中文</a> · <a href="https://github.com/Crisov617/outlory-core/releases/tag/v0.1.0-beta.1">Release notes</a></p>
+<p align="center"><a href="https://github.com/Crisov617/outlory-core/releases/download/v0.1.0-beta.2/Outlory-v0.1.0-beta.2.zip"><strong>Download portable beta</strong></a> · <a href="docs/QUICKSTART.md">Quickstart</a> · <a href="README.zh-CN.md">中文</a> · <a href="https://github.com/Crisov617/outlory-core/releases/tag/v0.1.0-beta.2">Release notes</a></p>
 
 An AI agent says its daily report is finished. The file is yesterday's report.
 A scheduled export never runs. Nothing tells you it was missed.
 Outlory checks configured **local output evidence and deadlines**, not just process exit codes or heartbeats.
 
-**Free, open source (Apache-2.0).** Python only; no pip install, model API, account, or network required for the local demo after download. The first public beta is experimental; start with non-sensitive data.
+**Free, open source (Apache-2.0).** Python only; no pip install, model API, account, or network required for the local demo after download. This public maintenance beta is experimental; start with non-sensitive data.
 
 ## Try the real demo
 
-1. [Download Outlory-v0.1.0-beta.1.zip](https://github.com/Crisov617/outlory-core/releases/download/v0.1.0-beta.1/Outlory-v0.1.0-beta.1.zip) and extract it.
-2. Open a terminal in the folder containing `outlory.pyz`. Use Python 3.11 or 3.13 on macOS or Linux.
+1. [Download Outlory-v0.1.0-beta.2.zip](https://github.com/Crisov617/outlory-core/releases/download/v0.1.0-beta.2/Outlory-v0.1.0-beta.2.zip) and extract it.
+2. Open a terminal in the folder containing `outlory.pyz`. Use Python 3.11 or 3.13 on macOS or Linux. For the Windows 3.11 demo, use PowerShell and replace `python3` in the commands below with `py -3.11`.
 3. Run:
 
 ```sh
@@ -32,7 +32,7 @@ Open `outlory-demo/dashboard.html` in your browser. No server is needed. The com
 | Process exits successfully but output is unchanged | **FAILED** | Required content change is missing |
 | Registered deadline passes without a start | **MISSED_START** | Independent expectation is overdue |
 
-[View the saved demo dashboard file](docs/assets/demo-dashboard.html) — use **Download raw file** on GitHub, then open the downloaded HTML locally. This is an actual export from the released beta using only synthetic data, not a mockup or a connected customer. The saved snapshot contains one verified receipt and two persisted alerts; the static audit result appears in the terminal, not as a run receipt.
+[View the saved demo dashboard file](docs/assets/demo-dashboard.html) — use **Download raw file** on GitHub, then open the downloaded HTML locally. This is an actual export from the first public beta using only synthetic data, not a mockup or a connected customer. The saved snapshot contains one verified receipt and two persisted alerts; the static audit result appears in the terminal, not as a run receipt.
 
 ## Check an output you already have
 
@@ -64,14 +64,14 @@ Outlory complements a scheduler and heartbeat monitor. It is not a scheduler, cl
 
 ## Build from source instead
 
-Download the [reviewed beta source ZIP](https://github.com/Crisov617/outlory-core/releases/download/v0.1.0-beta.1/Outlory-v0.1.0-beta.1-source.zip) or use a checkout of `v0.1.0-beta.1`. From the source directory:
+Download the [reviewed beta source ZIP](https://github.com/Crisov617/outlory-core/releases/download/v0.1.0-beta.2/Outlory-v0.1.0-beta.2-source.zip) or use a checkout of `v0.1.0-beta.2`. From the source directory:
 
 ```sh
 python3 -m outlory demo
 python3 -m unittest discover -s tests -v
 ```
 
-Use the [integrity guide](docs/SOURCE_INTEGRITY.md) and SHA-256 digests on the release page. A checksum detects changes, not publisher identity. For the beta, macOS/Linux with Python 3.11 or 3.13 are recommended. Windows has not been verified. See [Actions](https://github.com/Crisov617/outlory-core/actions) for the exact commit's test results.
+Use the [integrity guide](docs/SOURCE_INTEGRITY.md) and SHA-256 digests on the release page. A checksum detects changes, not publisher identity. For the beta, macOS/Linux with Python 3.11 or 3.13 are recommended. Windows/Python 3.11 has targeted coverage for the portable demo, Unicode paths, redirected JSON and static file checks. Full Windows support (including process supervision, filesystem permissions and scheduling) is not established. See [Actions](https://github.com/Crisov617/outlory-core/actions) for the exact commit's test results.
 
 ## Help shape the beta
 

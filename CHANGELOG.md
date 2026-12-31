@@ -1,6 +1,19 @@
 # Changelog
 
-## Unreleased — onboarding documentation
+## 0.1.0-beta.2 — maintenance beta
+
+- Fix JSON CLI output when a redirected terminal cannot encode Unicode (including
+  Chinese directory names). UTF-8 output stays readable; limited encodings use
+  lossless JSON escapes instead of failing.
+- Add six source and portable regression tests for Unicode paths, stdout encoding
+  and read-only static file checks.
+- Add a narrowly scoped Windows/Python 3.11 CI job for the exact source archive,
+  encoding regressions and rebuilt portable bundle. Full Windows process and
+  scheduling behavior is not established.
+- Update bilingual onboarding and the portable quickstart. No added runtime
+  dependencies, telemetry, paid services or changes to existing beta.1 assets.
+
+## Onboarding documentation — after 0.1.0-beta.1
 
 - Added a direct portable beta download, bilingual step-by-step quickstart, and a
   real synthetic saved-dashboard sample. No runtime changes; published beta

@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.outlory/
+.venv/
+.env
+*.sqlite3
+examples/report.json
+dist/
+build/
+*.egg-info/

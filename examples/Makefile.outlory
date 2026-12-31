@@ -1,0 +1,5 @@
+.PHONY: report
+
+# The caller supplies absolute paths in the environment. No install or network.
+report:
+	@"$$REPORT_PYTHON" "$$REPORT_SCRIPT" --repo "$$REPORT_REPO" --out "$$REPORT_OUT"

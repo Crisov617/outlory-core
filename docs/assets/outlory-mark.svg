@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-labelledby="logo-title">
+  <title id="logo-title">Outlory — output verified check</title>
+  <rect x="6" y="6" width="116" height="116" rx="28" fill="#102B32"/>
+  <rect x="33" y="29" width="61" height="70" rx="14" fill="none" stroke="#E2F3EE" stroke-width="5"/>
+  <path d="M45 46h36M45 57h22" fill="none" stroke="#E2F3EE" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="76" cy="79" r="21" fill="#66E3B4"/>
+  <path d="m66 79 7 7 13-15" fill="none" stroke="#102B32" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

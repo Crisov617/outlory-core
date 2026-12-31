@@ -1,0 +1,7 @@
+{
+  "job": "daily-report",
+  "timeout_seconds": 10,
+  "checks": [
+    {"path": "report.json", "fresh": true, "nonempty": true, "required_keys": ["date", "items"]}
+  ]
+}

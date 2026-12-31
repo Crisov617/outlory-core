@@ -1,0 +1,40 @@
+name: Tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  tests:
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-22.04
+            python-version: "3.9"
+          - os: ubuntu-latest
+            python-version: "3.11"
+          - os: ubuntu-latest
+            python-version: "3.13"
+          - os: macos-latest
+            python-version: "3.11"
+          - os: macos-latest
+            python-version: "3.13"
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Verify committed inventory and checked-out files
+        run: |
+          git archive --format=zip --output="$RUNNER_TEMP/source.zip" HEAD
+          python scripts/verify_source.py "$RUNNER_TEMP/source.zip"
+          python scripts/verify_source.py .
+      - run: python -m unittest discover -s tests -v
+      - run: python scripts/build_zipapp.py
+      - run: python dist/outlory.pyz --version
+      - run: python scripts/build_release.py --output dist/beta-preview.zip
+      - run: python scripts/release_smoke.py dist/beta-preview.zip
+      - run: python -O scripts/http_smoke.py

@@ -1,0 +1,103 @@
+name: Beta experience feedback
+description: Share a brief, non-sensitive trial result or unmet need.
+title: '[Beta feedback] '
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for trying Outlory. This form is optional, and you can use Outlory without submitting anything. This creates a **public GitHub issue** under your GitHub account; it is not anonymous. Do not share actual reports, paths, credentials, receipts, names, sensitive screenshots, customer details or confidential prices. Report vulnerabilities privately through the Security tab, not here. If you prefer not to share publicly, keep the local feedback template for your own notes.
+  - type: dropdown
+    id: stage
+    attributes:
+      label: How far did you get?
+      options:
+        - Not tried yet
+        - Tried but could not complete the demo
+        - Completed the synthetic demo
+        - Checked a real local output
+        - Checked real outputs on more than one day
+    validations:
+      required: true
+  - type: dropdown
+    id: environment
+    attributes:
+      label: Operating system (optional)
+      options:
+        - macOS
+        - Linux
+        - Windows
+        - Other or prefer not to say
+    validations:
+      required: false
+  - type: dropdown
+    id: setup-time
+    attributes:
+      label: Time from opening the extracted kit to completing the demo (optional)
+      options:
+        - Under 2 minutes
+        - 2–5 minutes
+        - More than 5 minutes
+        - Did not finish
+        - Not measured
+    validations:
+      required: false
+  - type: dropdown
+    id: outcome
+    attributes:
+      label: Real local check result (optional)
+      description: Share a verdict only; do not include the actual output or path.
+      options:
+        - Not run
+        - OBSERVED_PASS
+        - FAILED
+        - UNKNOWN
+        - VERIFIED using a configured run
+        - Other or not sure
+    validations:
+      required: false
+  - type: dropdown
+    id: use-case
+    attributes:
+      label: What kind of workflow do you want to check? (optional)
+      options:
+        - AI agent producing a local file
+        - Scheduled report or export
+        - CI or data pipeline writing local artifacts
+        - Other
+        - No recurring workflow yet
+    validations:
+      required: false
+  - type: textarea
+    id: incident
+    attributes:
+      label: Problem and current workaround (optional)
+      description: Describe a real missed, stale or incomplete output in general terms, how you noticed it, and what you already use to prevent it. If you haven't encountered one, that's useful to know too. Do not paste logs, names, paths or actual output.
+      placeholder: A general description, or none.
+    validations:
+      required: false
+  - type: textarea
+    id: friction
+    attributes:
+      label: What made you stop, or what would make you keep using it? (optional)
+      description: A confusing step, wrong result, missing capability, or existing solution that works better. Reason codes are welcome; do not paste file contents or private details.
+    validations:
+      required: false
+  - type: dropdown
+    id: attribution
+    attributes:
+      label: Where did you first hear about Outlory? (optional)
+      options:
+        - GitHub search or link
+        - Reddit OpenClaw community
+        - Reddit selfhosted community
+        - Personal introduction
+        - Other or prefer not to say
+    validations:
+      required: false
+  - type: checkboxes
+    id: public-consent
+    attributes:
+      label: Public sharing
+      options:
+        - label: I understand this issue and my GitHub username are public; I have removed private details and will report security issues privately.
+          required: true

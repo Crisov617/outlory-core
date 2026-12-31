@@ -60,7 +60,7 @@ If the file checks pass, follow the [integration guide](ONBOARDING.md) for a bef
 
 Prefer the portable beta for trying the product. Developers can use the [reviewed source ZIP](https://github.com/Crisov617/outlory-core/releases/download/v0.1.0-beta.1/Outlory-v0.1.0-beta.1-source.zip) and run `python3 -m outlory demo` from its extracted directory. Keep local dashboards and receipts private. No cloud account, off-host alerts or service-level guarantees are included.
 
-[Optional feedback](FEEDBACK_TEMPLATE.md) · [Security](../SECURITY.md) · [Source integrity](SOURCE_INTEGRITY.md)
+[Optional public beta feedback](https://github.com/Crisov617/outlory-core/issues/new?template=beta-feedback.yml) (GitHub username visible) · [Private notes](FEEDBACK_TEMPLATE.md) · [Security](../SECURITY.md) · [Source integrity](SOURCE_INTEGRITY.md)
 
 ## 中文快速开始
 
@@ -88,4 +88,4 @@ python3 outlory.pyz check-file outlory-demo/does-not-exist.md
 
 如需持续监控，请按[接入指南](ONBOARDING.md)和[独立截止时间指南](SCHEDULES.md)配置已有调度器与本地观察器。通过检查不代表报告事实正确，也不证明远程交付。请勿把真实报告、私密路径、凭证或含隐私的记录放进公开 Issue。
 
-[反馈模板](FEEDBACK_TEMPLATE.md) · [安全说明](../SECURITY.md) · [返回中文首页](../README.zh-CN.md)
+[自愿提交公开反馈](https://github.com/Crisov617/outlory-core/issues/new?template=beta-feedback.yml)（GitHub 用户名可见）· [本地反馈笔记](FEEDBACK_TEMPLATE.md) · [安全说明](../SECURITY.md) · [返回中文首页](../README.zh-CN.md)

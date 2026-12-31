@@ -65,6 +65,6 @@ python3 -m outlory demo
 
 ## 欢迎反馈
 
-如果你亲自用过它，请告诉我们它是否发现了现有工具没发现的问题，以及什么功能会让你愿意继续使用。[反馈模板](docs/FEEDBACK_TEMPLATE.md) · [GitHub Issues](https://github.com/Crisov617/outlory-core/issues/new/choose)。公开 Issue 不要粘贴实际报告、敏感路径、凭证或含隐私信息的截图；安全问题请[私密提交](SECURITY.md)。我们没有自动上传反馈或收集使用数据，也还没有上线托管或付费服务。
+如果你亲自用过它，请告诉我们它是否发现了现有工具没发现的问题，以及什么功能会让你愿意继续使用。[提交使用反馈](https://github.com/Crisov617/outlory-core/issues/new?template=beta-feedback.yml)（自愿，仅提交时需要 GitHub 账户）· [本地反馈笔记](docs/FEEDBACK_TEMPLATE.md) · [GitHub Issues](https://github.com/Crisov617/outlory-core/issues/new/choose)。GitHub Issue 和用户名是公开的，并非匿名；请不要粘贴实际报告、敏感路径、凭证或含隐私信息的截图；安全问题请[私密提交](SECURITY.md)。我们没有自动上传反馈或收集使用数据，也还没有上线托管或付费服务。
 
 Copyright 2026 Jingtian Wang · [Apache-2.0](LICENSE)

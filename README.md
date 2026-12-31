@@ -77,7 +77,7 @@ Use the [integrity guide](docs/SOURCE_INTEGRITY.md) and SHA-256 digests on the r
 
 Did the demo run? Did Outlory catch something your existing workflow missed? What would you need before using it every day?
 
-[Share optional feedback](docs/FEEDBACK_TEMPLATE.md) or [report a reproducible issue](https://github.com/Crisov617/outlory-core/issues/new/choose) with synthetic data. Public GitHub issues are visible to others. Please do not post real reports, credentials, private paths, receipts or sensitive screenshots. Report security issues [privately](SECURITY.md). Outlory does not upload feedback or collect usage telemetry; no hosted or paid plan is live.
+[Share brief beta feedback](https://github.com/Crisov617/outlory-core/issues/new?template=beta-feedback.yml) (optional, GitHub account needed to post only), [keep private notes](docs/FEEDBACK_TEMPLATE.md), or [report a reproducible issue](https://github.com/Crisov617/outlory-core/issues/new/choose) with synthetic data. GitHub issues and your username are public; feedback is not anonymous. Please do not post real reports, credentials, private paths, receipts or sensitive screenshots. Report security issues [privately](SECURITY.md). Outlory does not upload feedback or collect usage telemetry; no hosted or paid plan is live.
 
 [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md) · [Apache-2.0 license](LICENSE) · [Notice](NOTICE)
 

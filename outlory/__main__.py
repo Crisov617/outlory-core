@@ -12,7 +12,16 @@ from .store import record, history, due
 
 
 def emit(value, pretty=True):
-    print(json.dumps(value, indent=2 if pretty else None, ensure_ascii=False), flush=True)
+    # Keep UTF-8 output readable. Escape non-ASCII only when the selected
+    # output encoding cannot represent it (for example a legacy Windows pipe).
+    # Test encodability before printing so no partial JSON is written.
+    indent = 2 if pretty else None
+    rendered = json.dumps(value, indent=indent, ensure_ascii=False)
+    try:
+        rendered.encode(getattr(sys.stdout, "encoding", None) or "utf-8")
+    except UnicodeEncodeError:
+        rendered = json.dumps(value, indent=indent, ensure_ascii=True)
+    print(rendered, flush=True)
 
 
 def exit_for(verdict):

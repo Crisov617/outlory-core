@@ -1,11 +1,11 @@
-name: Windows frozen beta smoke (R19)
+name: Windows encoding candidate (R20)
 on:
   push:
     branches: [qa/windows-beta-r19]
 permissions:
   contents: read
 jobs:
-  frozen-beta-smoke:
+  encoding-candidate:
     runs-on: windows-latest
     timeout-minutes: 8
     steps:
@@ -15,5 +15,14 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: "3.11"
-      - name: Download exact public beta without auth and run synthetic probes
-        run: python scripts/qa_windows_beta_r19.py --download
+      - name: Verify exact committed source archive
+        run: |
+          git archive --format=zip --output="$env:RUNNER_TEMP/encoding-candidate.zip" HEAD
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python scripts/verify_source.py "$env:RUNNER_TEMP/encoding-candidate.zip"
+      - name: Extract reviewed candidate without checkout line-ending changes
+        run: python -m zipfile -e "$env:RUNNER_TEMP/encoding-candidate.zip" "$env:RUNNER_TEMP/encoding-candidate"
+      - name: Test candidate source and rebuilt portable app on Windows
+        run: |
+          Set-Location "$env:RUNNER_TEMP/encoding-candidate"
+          python -m unittest discover -s tests -p test_cli_encoding.py -v

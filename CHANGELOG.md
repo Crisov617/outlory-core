@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased — onboarding documentation
+
+- Added a direct portable beta download, bilingual step-by-step quickstart, and a
+  real synthetic saved-dashboard sample. No runtime changes; published beta
+  tag and assets are unchanged.
+
 ## 0.1.0-beta.1 — first public beta
 
 - Offline demo, one-command static checks for Markdown, JSON and generic files.

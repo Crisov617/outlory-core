@@ -1,135 +1,84 @@
-# Outlory
+<p align="center"><img src="docs/assets/outlory-mark.svg" alt="Outlory" width="84"></p>
 
-<img src="docs/assets/outlory-mark.svg" alt="Outlory outcome and check mark" width="88">
+<h1 align="center">Outlory</h1>
+<p align="center"><strong>Know what actually got done.</strong></p>
+<p align="center">Local outcome verification for AI agents, scripts and scheduled automations.</p>
+<p align="center"><a href="https://github.com/Crisov617/outlory-core/releases/download/v0.1.0-beta.1/Outlory-v0.1.0-beta.1.zip"><strong>Download portable beta</strong></a> · <a href="docs/QUICKSTART.md">Quickstart</a> · <a href="README.zh-CN.md">中文</a> · <a href="https://github.com/Crisov617/outlory-core/releases/tag/v0.1.0-beta.1">Release notes</a></p>
 
-**Know what actually got done.**
+An AI agent says its daily report is finished. The file is yesterday's report.
+A scheduled export never runs. Nothing tells you it was missed.
+Outlory checks configured **local output evidence and deadlines**, not just process exit codes or heartbeats.
 
-An automation can report success while its output file is missing or stale.
-Outlory checks the result, not just the exit code. It watches configured
-local artifacts and independent deadlines without requiring an account, model
-API, or external runtime package.
+**Free, open source (Apache-2.0).** Python only; no pip install, model API, account, or network required for the local demo after download. The first public beta is experimental; start with non-sensitive data.
 
-> First public beta, v0.1.0-beta.1. Local-first, experimental, no hosted service.
-> Try it on a non-sensitive workflow before relying on it.
+## Try the real demo
 
-## Try it in one command
+1. [Download Outlory-v0.1.0-beta.1.zip](https://github.com/Crisov617/outlory-core/releases/download/v0.1.0-beta.1/Outlory-v0.1.0-beta.1.zip) and extract it.
+2. Open a terminal in the folder containing `outlory.pyz`. Use Python 3.11 or 3.13 on macOS or Linux.
+3. Run:
 
-Download the source ZIP from the repository, extract it, and open a terminal
-in the extracted directory with Python 3.11 or 3.13 installed:
+```sh
+python3 outlory.pyz demo
+```
+
+Open `outlory-demo/dashboard.html` in your browser. No server is needed. The command deliberately creates a small synthetic report, runs a no-op and registers a task that never starts. **The two alerts are intentional.** The demo does not touch an existing report or schedule, and refuses to overwrite an existing demo directory.
+
+### What the demo actually detects
+
+| Synthetic scenario | Result | Evidence |
+| :--- | :--- | :--- |
+| A local command writes a fresh report | **VERIFIED** | Required before/after checks pass |
+| The existing report is checked without executing a task | **OBSERVED_PASS** | Static rules pass |
+| Process exits successfully but output is unchanged | **FAILED** | Required content change is missing |
+| Registered deadline passes without a start | **MISSED_START** | Independent expectation is overdue |
+
+[View the saved demo dashboard file](docs/assets/demo-dashboard.html) — use **Download raw file** on GitHub, then open the downloaded HTML locally. This is an actual export from the released beta using only synthetic data, not a mockup or a connected customer. The saved snapshot contains one verified receipt and two persisted alerts; the static audit result appears in the terminal, not as a run receipt.
+
+## Check an output you already have
+
+Try the synthetic file first:
+
+```sh
+python3 outlory.pyz check-file outlory-demo/report.md
+```
+
+The result includes `"verdict": "OBSERVED_PASS"`. Then replace the path with a non-sensitive output on your own machine:
+
+```sh
+python3 outlory.pyz check-file "/absolute/path/to/report.md" --max-age-seconds 86400
+```
+
+Markdown, JSON and ordinary files have different default rules. The check is read-only, creates no database or contract, and does not execute the producer. Its normal result omits the actual content, filename, path, digest and exact modification time. Use `check-file --help` to adjust the rules.
+
+## Go beyond a single check
+
+| Your need | Start here |
+| :--- | :--- |
+| Check a Markdown/JSON report or export today | [Quickstart](docs/QUICKSTART.md) |
+| Verify a trusted command actually changes its output | [Integration guide](docs/ONBOARDING.md) |
+| Catch a registered job that never starts or completes | [Independent deadlines](docs/SCHEDULES.md) |
+| Check JSON completion claims, counts and source timestamps | [JSON acceptance rules](docs/JSON_ACCEPTANCE.md) |
+| Read local receipts and alerts programmatically | [Protocol](docs/PROTOCOL.md) |
+
+Outlory complements a scheduler and heartbeat monitor. It is not a scheduler, cloud observability platform, or AI fact checker. A pass does **not** prove factual accuracy, email delivery, or arbitrary remote side effects. The local observer cannot alert when its host is offline. Keep the unauthenticated dashboard on loopback and receipts private. See [security](SECURITY.md).
+
+## Build from source instead
+
+Download the [reviewed beta source ZIP](https://github.com/Crisov617/outlory-core/releases/download/v0.1.0-beta.1/Outlory-v0.1.0-beta.1-source.zip) or use a checkout of `v0.1.0-beta.1`. From the source directory:
 
 ```sh
 python3 -m outlory demo
+python3 -m unittest discover -s tests -v
 ```
 
-Open `outlory-demo/dashboard.html` in your browser. The demo runs a real
-local synthetic task, checks its artifact, and detects two intentional
-failures. It creates a new directory and refuses to overwrite an existing
-one; use `--directory another-demo` to run it again.
+Use the [integrity guide](docs/SOURCE_INTEGRITY.md) and SHA-256 digests on the release page. A checksum detects changes, not publisher identity. For the beta, macOS/Linux with Python 3.11 or 3.13 are recommended. Windows has not been verified. See [Actions](https://github.com/Crisov617/outlory-core/actions) for the exact commit's test results.
 
-| What happened | What Outlory reports |
-| --- | --- |
-| The task produces a fresh, configured report | VERIFIED |
-| An existing report passes a static audit | OBSERVED_PASS |
-| The process exits successfully but its report is unchanged | FAILED |
-| A registered task does not start | MISSED_START |
+## Help shape the beta
 
-The demo uses synthetic data, not a connected external agent.
+Did the demo run? Did Outlory catch something your existing workflow missed? What would you need before using it every day?
 
-## Check your own output
+[Share optional feedback](docs/FEEDBACK_TEMPLATE.md) or [report a reproducible issue](https://github.com/Crisov617/outlory-core/issues/new/choose) with synthetic data. Public GitHub issues are visible to others. Please do not post real reports, credentials, private paths, receipts or sensitive screenshots. Report security issues [privately](SECURITY.md). Outlory does not upload feedback or collect usage telemetry; no hosted or paid plan is live.
 
-```sh
-python3 -m outlory check-file "/absolute/output-directory/report.md"
-```
+[Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md) · [Apache-2.0 license](LICENSE) · [Notice](NOTICE)
 
-No contract, database, login, or task change. The default freshness limit is
-24 hours; set `--max-age-seconds` to match your real schedule. Markdown, JSON
-and generic files have different rules. Output contains a verdict and reason
-codes, rather than the filename, path, content, hash or exact mtime.
-
-## Connect recurring tasks
-
-1. **Audit** a local Markdown or JSON report without executing the task.
-2. **Verify** a trusted command against before/after artifact evidence.
-3. **Observe** deadlines in a separate process so a missed start is visible.
-
-For a reusable contract:
-
-```sh
-python3 -m outlory init report.json --job daily --artifact report.md --preset report-markdown
-python3 -m outlory audit report.json --root /absolute/report-directory
-```
-
-For JSON outputs, a custom contract may also require explicit completion
-claims, compare declared totals with array lengths, and check source timestamps.
-See [JSON acceptance rules](docs/JSON_ACCEPTANCE.md). These rules evaluate
-producer claims and internal consistency; they do not establish data truth.
-
-Use the [onboarding guide](docs/ONBOARDING.md) for scheduled operation and
-[deadline configuration](docs/SCHEDULES.md). An existing scheduler still
-runs your jobs; Outlory does not install one.
-
-## Why local output evidence?
-
-A heartbeat says a signal arrived. Outlory's focus is whether the
-configured local output is present, changed as expected, and observed on
-time. It can complement, not replace, infrastructure monitoring.
-
-```text
-Existing scheduler / agent
-         |
-         v
-Trusted task ---> Local artifact ---> Evidence check
-         |                                |
-         +------ SQLite receipt ----------+
-                         |
-           Independent deadline observer
-                         |
-                Local inbox / dashboard
-```
-
-An observed pass is not proof of execution, factual accuracy, email delivery
-or remote side effects. The local observer cannot alert while its host is
-offline. The dashboard is unauthenticated; keep it on loopback only.
-
-## When a check is inconclusive
-
-A file that disappears mid-read can leave the initial state unknown.
-Outlory reports `UNKNOWN` when it cannot establish a required change.
-It also keeps a recorded missed deadline visible after a clock correction.
-Check the machine clock before retrying a blocked completion. Keep receipts
-and HTML exports private because they include task metadata.
-
-## Portable option and integrity
-
-For a single Python archive instead of the extracted source tree:
-
-```sh
-python3 scripts/build_zipapp.py
-python3 dist/outlory.pyz demo --directory portable-demo
-```
-
-Check a trusted source snapshot before running anything:
-
-```sh
-python3 scripts/verify_source.py .
-```
-
-The verifier reads listed checkout files. It can also inspect a source or
-GitHub ZIP without extracting or executing it; use a separately trusted
-manifest for comparison. Checksums detect changes, not publisher identity.
-See [source integrity](docs/SOURCE_INTEGRITY.md).
-
-## Compatibility and status
-
-For the beta, use Python 3.11 or 3.13 on Linux or macOS. The test matrix
-also includes Python 3.9 on Ubuntu 22.04. Check the Actions run for the
-exact commit you are using. Windows is unverified.
-The local demo requires only Python; no pip installation or Git is needed.
-
-Copyright 2026 Jingtian Wang. Licensed under [Apache-2.0](LICENSE).
-See [NOTICE](NOTICE).
-No hosted plan or pricing is live.
-
-[中文快速开始](README.zh-CN.md) · [Integration protocol](docs/PROTOCOL.md) ·
-[Security](SECURITY.md) · [Contributing](CONTRIBUTING.md) ·
-[Optional beta feedback](docs/FEEDBACK_TEMPLATE.md)
+Copyright 2026 Jingtian Wang.
